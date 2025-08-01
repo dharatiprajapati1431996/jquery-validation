@@ -1,0 +1,152 @@
+$(document).ready(function () {
+  jQuery(".menu_level li.active, .submenu_ul li.active")
+    .closest(".haschild")
+    .addClass("active");
+
+  //jQuery('img').removeAttr('width').removeAttr('height');
+  // $("p:empty").remove();
+
+  $("textarea").removeAttr("cols").removeAttr("rows");
+
+  $("input[type='tel']").keydown(function (e) {
+    // Allow: backspace, delete, tab, escape, enter and .
+    if (
+      $.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+      // Allow: Ctrl+A, Command+A
+      (e.keyCode === 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+      // Allow: home, end, left, right, down, up
+      (e.keyCode >= 35 && e.keyCode <= 40)
+    ) {
+      // let it happen, don't do anything
+      return;
+    }
+    // Ensure that it is a number and stop the keypress
+    if (
+      (e.shiftKey || e.keyCode < 48 || e.keyCode > 57) &&
+      (e.keyCode < 96 || e.keyCode > 105)
+    ) {
+      e.preventDefault();
+    }
+  });
+  $(".name_field").bind("copy paste", function (e) {
+    e.preventDefault();
+  });
+  $(".name_field").keydown(function (e) {
+    // Allow: backspace, delete, tab, escape, enter and .
+    if (
+      $.inArray(e.keyCode, [46, 8, 9, 27, 13, 32]) !== -1 ||
+      // Allow: Ctrl+A, Command+A
+      (e.keyCode === 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+      // Allow: home, end, left, right, down, up
+      (e.keyCode >= 35 && e.keyCode <= 40)
+    ) {
+      // let it happen, don't do anything
+      return;
+    }
+    // Ensure that it is a number and stop the keypress
+    if (e.keyCode < 65 || e.keyCode > 90) {
+      e.preventDefault();
+    }
+  });
+   jQuery(".name_field").on('input', function() {
+     var value = jQuery(this).val();
+     var newValue = value.replace(/[^a-zA-Z\s]/g, '');
+     if (value !== newValue) {
+       jQuery(this).val(newValue);
+     }
+   });
+  $(".number_field").keydown(function (e) {
+    // Allow: backspace, delete, tab, escape, enter and .
+    if (
+      $.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+      // Allow: Ctrl+A, Command+A
+      (e.keyCode === 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+      // Allow: home, end, left, right, down, up
+      (e.keyCode >= 35 && e.keyCode <= 40)
+    ) {
+      // let it happen, don't do anything
+      return;
+    }
+    // Ensure that it is a number and stop the keypress
+    if (
+      (e.shiftKey || e.keyCode < 48 || e.keyCode > 57) &&
+      (e.keyCode < 96 || e.keyCode > 105)
+    ) {
+      e.preventDefault();
+    }
+  });
+  $(".nospacialcharacter").keyup(function () {
+    var yourInput = $(this).val();
+    var me = $(this);
+    checking_suburb_postcode(yourInput, me);
+  });
+  function checking_suburb_postcode(yourInput, me) {
+    re = /[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/gi;
+    var isSplChar = re.test(yourInput);
+    if (isSplChar) {
+      var no_spl_char = yourInput.replace(
+        /[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/gi,
+        ""
+      );
+      me.val(no_spl_char);
+    }
+  }
+  $("#suburb").keyup(function () {
+    var yourInput = $(this).val();
+    var me = $(this);
+    checking_suburb_postcode(yourInput, me);
+  });
+
+  $(".suburb-search-form input").keypress(function () {
+    var dInput = this.value;
+    $("#enqfor").text(dInput);
+    $(".suburb").val(dInput);
+  }); 
+	
+   $("#attachment").change(function (e) {
+    var filename = $(this)[0].files[0].name;
+    $("#filevalue").html(filename+'<i class="remove-file fa fa-remove"></i>');
+  });
+	
+ $(document).on("click",".remove-file",function(){
+	  $('#attachment').remove();
+	  $("#filevalue").html("Upload Image");
+  });
+
+});
+
+$(window).on("load",function() {
+        $('.wonderplugin-gridgallery-item-container a').on('click', function() {
+            $('body').addClass('lightbox_open');
+        });
+    
+        $(document).on('click', '#html5-close, #html5-lightbox-overlay', function() {
+            $('body').removeClass('lightbox_open');
+        });
+        $(document).keyup(function(e) {
+            if (e.keyCode == 27) {
+                $('body').removeClass('lightbox_open');
+            }
+        });
+    });
+function validateEmail(email) {
+
+    var emailReg = new RegExp(/^(("[\w-\s]+")|([\w-]+(?:\.[\w-]+)*)|("[\w-\s]+")([\w-]+(?:\.[\w-]+)*))(@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$)|(@\[?((25[0-5]\.|2[0-4][0-9]\.|1[0-9]{2}\.|[0-9]{1,2}\.))((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\.){2}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[0-9]{1,2})\]?$)/i);
+
+    var valid = emailReg.test(email);
+
+    return valid;
+
+}
+ if (validateEmail($(this).closest("form").find('.email-id').val())) {
+
+            $(this).closest("form").find('.email-id').css('border-color', '#a9a9a9');
+
+        } else {
+
+            $(this).closest("form").find('.email-id').css('border-color', 'red');
+
+            no_error = false;
+
+        }
+
